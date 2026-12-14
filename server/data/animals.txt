@@ -1,0 +1,222 @@
+# Животни. Составено рачно (македонски називи + англиски). Двосмислени/нејасни зборови се изоставени.
+Антилопа|Antelope
+Алигатор|Alligator
+Албатрос|Albatross
+Аксолотл|Axolotl
+Армадило|Armadillo
+Ајкула|Shark
+Анаконда|Anaconda
+Ара|Macaw
+Бик|Bull
+Бувач|Eagle Owl
+Бизон|Bison
+Бабун|Baboon
+Бумбар|Bumblebee
+Бубамара|Ladybug|Ladybird
+Бакалар|Cod
+Белуга|Beluga
+Бегемот|Хипопотам|Hippopotamus|Hippo
+Баракуда|Barracuda
+Волк|Wolf
+Вол|Ox
+Верверица|Веверица|Squirrel
+Врабец|Врапче|Sparrow
+Врана|Crow
+Видра|Otter
+Вепар|Boar
+Гавран|Raven
+Голуб|Pigeon|Dove
+Гуштер|Lizard
+Гепард|Cheetah
+Горила|Gorilla
+Гуска|Goose
+Гасеница|Caterpillar
+Гибон|Gibbon
+Гриф|Лешинар|Vulture
+Дабар|Beaver
+Делфин|Dolphin
+Дрозд|Blackbird|Thrush
+Дива свиња|Wild Boar
+Дикобраз|Porcupine
+Дромедар|Dromedary
+Дива мачка|Wildcat
+Дождовник|Earthworm
+Дрвокопач|Woodpecker
+Динго|Dingo
+Елен|Јелен|Deer|Stag
+Ехидна|Echidna
+Жаба|Frog|Toad
+Жирафа|Giraffe
+Зајак|Rabbit|Hare
+Зебра|Zebra
+Змија|Snake
+Зелембаќ|Green Lizard
+Златна рипка|Goldfish
+Зубр|European Bison
+Игуана|Iguana
+Ирвас|Reindeer
+Ибис|Ibis
+Јагне|Lamb
+Јастреб|Hawk
+Јагуар|Џагуар|Jaguar
+Јазовец|Badger
+Јарец|Billy Goat
+Јагула|Eel
+Јастог|Lobster
+Јаребица|Partridge
+Јеж|Hedgehog
+Јуница|Heifer
+Јак|Yak
+Коњ|Horse
+Крава|Cow
+Куче|Dog
+Кокошка|Hen|Chicken
+Коза|Goat
+Кенгур|Kangaroo
+Крокодил|Crocodile
+Кит|Whale
+Коала|Koala
+Корморан|Cormorant
+Кобра|Cobra
+Кукавица|Cuckoo
+Кртица|Mole
+Козорог|Ibex
+Кондор|Condor
+Козел|Billy
+Кошута|Doe
+Капибара|Capybara
+Каракал|Caracal
+Киви|Kiwi
+Куна|Marten
+Кукумавка|Little Owl
+Комарец|Mosquito
+Кафеава мечка|Brown Bear
+Лав|Lion
+Лисица|Fox
+Лос|Moose|Elk
+Лама|Llama
+Ластовица|Swallow
+Лебед|Swan
+Лемур|Lemur
+Леопард|Leopard
+Ласица|Weasel
+Лавица|Lioness
+Лосос|Salmon
+Лигња|Squid
+Лилјак|Bat
+Мечка|Bear
+Магаре|Donkey
+Маче|Kitten
+Мајмун|Monkey
+Мравка|Ant
+Мува|Fly
+Молец|Moth
+Морж|Walrus
+Мравојад|Anteater
+Муфлон|Mouflon
+Мачка|Cat
+Мрзливец|Sloth
+Мрена|Barbel
+Мамба|Mamba
+Мангуста|Mongoose
+Мисирка|Turkey
+Носорог|Rhinoceros|Rhino
+Ној|Ostrich
+Нилски коњ|Nile Hippo
+Норка|Mink
+Нарвал|Narwhal
+Нутрија|Nutria|Coypu
+Орел|Eagle
+Овца|Sheep
+Октопод|Octopus
+Овен|Ram
+Опосум|Opossum
+Орка|Orca|Killer Whale
+Окапи|Okapi
+Оса|Wasp
+Орангутан|Orangutan
+Папагал|Parrot
+Пајак|Spider
+Пингвин|Penguin
+Пантер|Panther
+Пума|Puma|Cougar
+Прасе|Свиња|Pig|Piglet
+Пеликан|Pelican
+Петел|Rooster
+Патка|Duck
+Пеперутка|Butterfly
+Пчела|Bee
+Пастрмка|Trout
+Полж|Snail
+Паун|Peacock
+Пиле|Chick
+Пирана|Piranha
+Пони|Pony
+Панда|Panda
+Рак|Crab|Crayfish
+Ракун|Raccoon
+Рис|Lynx
+Рипка|Fish
+Рогач|Stag Beetle
+Рајска птица|Bird of Paradise
+Слон|Elephant
+Сокол|Falcon
+Сајгак|Saiga
+Скакулец|Grasshopper
+Скорпија|Scorpion
+Сова|Owl
+Сврака|Magpie
+Срна|Roe Deer
+Сурикат|Meerkat
+Сом|Catfish
+Сардина|Sardine
+Скуша|Mackerel
+Сипа|Cuttlefish
+Тигар|Tiger
+Тукан|Toucan
+Тапир|Tapir
+Тарантула|Tarantula
+Термит|Termite
+Тетреб|Capercaillie
+Туна|Tuna
+Теле|Calf
+Тритон|Newt
+Тасманиски ѓавол|Tasmanian Devil
+Уж|Grass Snake
+Фламинго|Flamingo
+Фазан|Pheasant
+Фока|Seal
+Фретка|Ferret
+Фенек|Fennec
+Хиена|Hyena
+Хамелеон|Chameleon
+Хрчак|Hamster
+Хрт|Greyhound
+Хаски|Husky
+Цврчок|Cricket
+Црв|Worm
+Црна мечка|Black Bear
+Црн лебед|Black Swan
+Чапја|Heron
+Чакал|Jackal
+Чинчила|Chinchilla
+Чучулига|Lark
+Чавка|Jackdaw
+Чешлугар|Goldfinch
+Џиновска панда|Giant Panda
+Џиновска желка|Giant Tortoise
+Шимпанзо|Chimpanzee
+Штрк|Stork
+Шаран|Carp
+Штука|Pike
+Шарпланинец|Sar Shepherd
+Шнауцер|Schnauzer
+Желка|Turtle|Tortoise
+Quail|Препелица
+Wolverine|Росомаха
+Zebu|Зебу
+Xerus|Ксерус
+Ермелин|Ermine|Stoat
+
+Ему|Emu
+Елан|Eland

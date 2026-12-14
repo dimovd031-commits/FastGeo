@@ -1,0 +1,122 @@
+# Реки. Составено рачно.
+Вардар|Axios
+Црн Дрим|Black Drin
+Брегалница|Bregalnica
+Струма|Struma
+Треска|Treska
+Радика|Radika
+Пчиња|Pcinja
+Лепенец|Lepenec
+Црна Река|Crna Reka
+Бабуна|Babuna
+Дрим|Drim
+Бели Дрим|White Drin
+Дунав|Danube
+Сава|Sava
+Драва|Drava
+Морава|Morava
+Велика Морава|Great Morava
+Јужна Морава|South Morava
+Западна Морава|West Morava
+Тиса|Tisza
+Дрина|Drina
+Босна|Bosna
+Уна|Una
+Врбас|Vrbas
+Неретва|Neretva
+Цетина|Cetina
+Бојана|Bojana
+Ибар|Ibar
+Тимок|Timok
+Искар|Iskar
+Марица|Maritsa|Evros|Марица
+Места|Mesta|Nestos
+Алиакмон|Haliacmon
+Пенеј|Peneus
+Лим|Lim
+Тара|Tara
+Пива|Piva
+Мораца|Moraca
+Зета|Zeta
+Нишава|Nisava
+Шкумбин|Shkumbin
+Вјоса|Vjosa
+Љубљаница|Ljubljanica
+Мура|Mur|Mura
+Раба|Raba
+Влтава|Vltava
+Рајна|Rhine|Rhein
+Елба|Elbe
+Одра|Oder
+Висла|Vistula
+Сена|Seine
+Лоара|Loire
+Рона|Rhone
+Гарона|Garonne
+Темза|Thames
+Шанон|Shannon
+Севн|Severn
+По|Po
+Тибар|Tiber
+Арно|Arno
+Адиџе|Adige
+Ебро|Ebro
+Тахо|Tagus|Tajo
+Дуро|Douro
+Гвадалкивир|Guadalquivir
+Гвадијана|Guadiana
+Мозел|Moselle|Mosel
+Мајна|Main
+Некар|Neckar
+Ин|Inn
+Салцах|Salzach
+Волга|Volga
+Дон|Don
+Днепар|Dnieper|Dnipro
+Днестар|Dniester
+Об|Ob
+Јенисеј|Yenisei
+Лена|Lena
+Амур|Amur
+Урал|Ural
+Нева|Neva
+Њемен|Neman|Nemunas
+Нил|Nile
+Конго|Congo
+Нигер|Niger
+Замбези|Zambezi
+Лимпопо|Limpopo
+Оранж|Orange
+Волта|Volta
+Тигар|Tigris
+Еуфрат|Euphrates
+Јордан|Jordan
+Инд|Indus
+Ганг|Ganges
+Брамапутра|Brahmaputra
+Џелум|Jhelum
+Јангце|Yangtze
+Жолта Река|Yellow River|Huang He
+Меконг|Mekong
+Иравади|Irrawaddy
+Амазон|Amazon
+Ориноко|Orinoco
+Парана|Parana
+Парагвај|Paraguay
+Уругвај|Uruguay
+Мисисипи|Mississippi
+Мисури|Missouri
+Охајо|Ohio
+Колорадо|Colorado
+Колумбија|Columbia
+Хадсон|Hudson
+Свети Лоренс|Saint Lawrence|St Lawrence
+Јукон|Yukon
+Мекензи|Mackenzie
+Рио Гранде|Rio Grande
+Мареј|Murray
+Дарлинг|Darling
+
+Фулда|Fulda
+Чао Праја|Chao Phraya
+Чу|Chu

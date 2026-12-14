@@ -1,0 +1,89 @@
+# Планини и планински венци/врвови. Составено рачно.
+Шар Планина|Sar Planina|Шара|Sharr
+Кораб|Korab
+Голем Кораб|Golem Korab
+Јакупица|Jakupica
+Бистра|Bistra
+Баба|Баба Планина
+Пелистер|Pelister
+Галичица|Galicica
+Осогово|Osogovo
+Беласица|Belasica
+Огражден|Ograzden
+Плачковица|Plackovica
+Малешевски Планини|Малешево|Malesevo
+Кожуф|Kozuf
+Нидже|Nidze
+Мокра Гора|Mokra Gora
+Караорман|Karaorman
+Дешат|Desat
+Стогово|Stogovo
+Јабланица|Jablanica
+Жеден|Zheden
+Алпи|Alps
+Монблан|Mont Blanc
+Матерхорн|Matterhorn
+Пиринеи|Pyrenees
+Апенини|Apennines
+Карпати|Carpathians
+Стара Планина|Balkan Mountains|Balkan
+Родопи|Rhodopes|Rodopi
+Пирин|Pirin
+Рила|Rila
+Витоша|Vitosha
+Олимп|Olympus
+Парнас|Parnassus
+Пинд|Pindus
+Златибор|Zlatibor
+Копаоник|Kopaonik
+Проклетии|Prokletije
+Дурмитор|Durmitor
+Јахорина|Jahorina
+Бјелашница|Bjelasnica
+Романија|Romanija
+Динара|Dinara
+Велебит|Velebit
+Фрушка Гора|Fruska Gora
+Авала|Avala
+Татри|Tatras
+Судети|Sudetes
+Харц|Harz
+Црна Шума|Black Forest
+Вогези|Vosges
+Јура|Jura
+Шумава|Sumava
+Урал|Urals|Ural
+Кавказ|Caucasus
+Елбрус|Elbrus
+Арарат|Ararat
+Хималаи|Himalayas
+Еверест|Everest|Mount Everest
+Џомолунгма|Chomolungma
+Канченџунга|Kangchenjunga
+Лхоце|Lhotse
+Макалу|Makalu
+Анапурна|Annapurna
+Каракорум|Karakoram
+Хиндукуш|Hindu Kush
+Памир|Pamir
+Тјен Шан|Tian Shan
+Алтај|Altai
+Кунлун|Kunlun
+Фуџи|Fuji|Mount Fuji
+Килиманџаро|Kilimanjaro
+Атлас|Atlas
+Дракенсберг|Drakensberg
+Руенцори|Ruwenzori
+Анди|Andes
+Аконкагва|Aconcagua
+Чимборасо|Chimborazo
+Котопакси|Cotopaxi
+Стеновити Планини|Роки Маунтинс|Rocky Mountains|Rockies
+Апалачи|Appalachians
+Сиера Невада|Sierra Nevada
+Денали|Denali|McKinley
+Етна|Etna
+Везув|Vesuvius
+Стромболи|Stromboli
+
+Ида|Ida

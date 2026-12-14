@@ -1,0 +1,264 @@
+# Градови. Составено рачно (македонски и балкански градови, светски престолнини и поголеми градови).
+Скопје|Skopje
+Битола|Bitola
+Куманово|Kumanovo
+Прилеп|Prilep
+Тетово|Tetovo
+Велес|Veles
+Штип|Stip
+Охрид|Ohrid
+Гостивар|Gostivar
+Струмица|Strumica
+Кавадарци|Kavadarci
+Кочани|Kocani
+Кичево|Kicevo
+Струга|Struga
+Радовиш|Radovis
+Гевгелија|Gevgelija
+Дебар|Debar
+Крушево|Krusevo
+Свети Николе|Sveti Nikole
+Неготино|Negotino
+Делчево|Delcevo
+Виница|Vinica
+Демир Хисар|Demir Hisar
+Македонски Брод|Makedonski Brod
+Берово|Berovo
+Пехчево|Pehcevo
+Валандово|Valandovo
+Богданци|Bogdanci
+Ресен|Resen
+Кратово|Kratovo
+Крива Паланка|Kriva Palanka
+Македонска Каменица|Makedonska Kamenica
+Росоман|Rosoman
+Демир Капија|Demir Kapija
+Белград|Belgrade|Beograd
+Нови Сад|Novi Sad
+Ниш|Nis
+Крагујевац|Kragujevac
+Суботица|Subotica
+Загреб|Zagreb
+Сплит|Split
+Ријека|Rijeka
+Дубровник|Dubrovnik
+Осијек|Osijek
+Задар|Zadar
+Пула|Pula
+Сараево|Sarajevo
+Мостар|Mostar
+Бања Лука|Banja Luka
+Тузла|Tuzla
+Зеница|Zenica
+Подгорица|Podgorica
+Котор|Kotor
+Будва|Budva
+Никшиќ|Niksic
+Цетиње|Cetinje
+Љубљана|Ljubljana
+Марибор|Maribor
+Копер|Koper
+Приштина|Pristina
+Призрен|Prizren
+Ѓаковица|Gjakova|Djakovica
+Тирана|Tirana
+Драч|Durres
+Валона|Vlore|Vlora
+Скадар|Shkoder|Shkodra
+Елбасан|Elbasan
+Корча|Korce
+Софија|Sofia
+Пловдив|Plovdiv
+Варна|Varna
+Бургас|Burgas
+Русе|Ruse
+Стара Загора|Stara Zagora
+Ќустендил|Kyustendil
+Атина|Athens
+Солун|Thessaloniki|Salonika
+Патра|Patras
+Ираклион|Heraklion
+Лариса|Larissa
+Кавала|Kavala
+Серес|Serres
+Лерин|Florina
+Костур|Kastoria
+Лондон|London
+Париз|Paris
+Берлин|Berlin
+Рим|Rome|Roma
+Мадрид|Madrid
+Лисабон|Lisbon
+Виена|Vienna|Wien
+Будимпешта|Budapest
+Прага|Prague|Praha
+Варшава|Warsaw
+Букурешт|Bucharest
+Москва|Moscow
+Киев|Kyiv|Kiev
+Минск|Minsk
+Хелсинки|Helsinki
+Осло|Oslo
+Стокхолм|Stockholm
+Копенхаген|Copenhagen
+Рејкјавик|Reykjavik
+Даблин|Dublin
+Брисел|Brussels
+Амстердам|Amsterdam
+Берн|Bern
+Цирих|Zurich
+Женева|Geneva
+Базел|Basel
+Милано|Milan
+Венеција|Venice|Venezia
+Фиренца|Florence|Firenze
+Напуљ|Naples|Napoli
+Торино|Turin
+Барселона|Barcelona
+Валенсија|Valencia
+Севиља|Seville
+Хамбург|Hamburg
+Минхен|Munich
+Келн|Cologne
+Франкфурт|Frankfurt
+Штутгарт|Stuttgart
+Дизелдорф|Dusseldorf
+Лајпциг|Leipzig
+Дрезден|Dresden
+Марсеј|Marseille
+Лион|Lyon
+Ница|Nice
+Бордо|Bordeaux
+Страсбург|Strasbourg
+Манчестер|Manchester
+Ливерпул|Liverpool
+Единбург|Edinburgh
+Глазгов|Glasgow
+Бирмингем|Birmingham
+Кардиф|Cardiff
+Белфаст|Belfast
+Оксфорд|Oxford
+Кембриџ|Cambridge
+Ротердам|Rotterdam
+Хаг|The Hague
+Антверпен|Antwerp
+Гент|Ghent
+Краков|Krakow
+Гдањск|Gdansk
+Вроцлав|Wroclaw
+Познањ|Poznan
+Талин|Tallinn
+Рига|Riga
+Вилнус|Vilnius
+Санкт Петербург|Saint Petersburg|St Petersburg
+Новосибирск|Novosibirsk
+Казан|Kazan
+Одеса|Odesa|Odessa
+Харков|Kharkiv
+Лавов|Lviv
+Истанбул|Istanbul
+Анкара|Ankara
+Измир|Izmir
+Никозија|Nicosia
+Валета|Valletta
+Тбилиси|Tbilisi
+Баку|Baku
+Ереван|Yerevan
+Токио|Tokyo
+Осака|Osaka
+Киото|Kyoto
+Пекинг|Beijing|Peking
+Шангај|Shanghai
+Хонг Конг|Hong Kong
+Сеул|Seoul
+Бангкок|Bangkok
+Ханој|Hanoi
+Џакарта|Jakarta
+Манила|Manila
+Куала Лумпур|Kuala Lumpur
+Њу Делхи|New Delhi
+Делхи|Delhi
+Мумбај|Mumbai|Bombay
+Калкута|Kolkata|Calcutta
+Бенгалуру|Bangalore
+Карачи|Karachi
+Исламабад|Islamabad
+Дака|Dhaka
+Катманду|Kathmandu
+Техеран|Tehran
+Багдад|Baghdad
+Дамаск|Damascus
+Бејрут|Beirut
+Ерусалим|Jerusalem
+Амман|Amman
+Ријад|Riyadh
+Мека|Mecca
+Доха|Doha
+Дубаи|Dubai
+Абу Даби|Abu Dhabi
+Кабул|Kabul
+Ташкент|Tashkent
+Алмати|Almaty
+Астана|Astana
+Улан Батор|Ulaanbaatar|Ulan Bator
+Каиро|Cairo
+Александрија|Alexandria
+Лагос|Lagos
+Најроби|Nairobi
+Адис Абеба|Addis Ababa
+Јоханесбург|Johannesburg
+Кејп Таун|Cape Town
+Преторија|Pretoria
+Казабланка|Casablanca
+Рабат|Rabat
+Триполи|Tripoli
+Картум|Khartoum
+Дакар|Dakar
+Акра|Accra
+Киншаса|Kinshasa
+Луанда|Luanda
+Мапуто|Maputo
+Хараре|Harare
+Њујорк|New York
+Лос Анџелес|Los Angeles
+Чикаго|Chicago
+Хјустон|Houston
+Вашингтон|Washington
+Бостон|Boston
+Сан Франциско|San Francisco
+Лас Вегас|Las Vegas
+Мајами|Miami
+Сиетл|Seattle
+Филаделфија|Philadelphia
+Детроит|Detroit
+Далас|Dallas
+Орландо|Orlando
+Атланта|Atlanta
+Денвер|Denver
+Торонто|Toronto
+Монтреал|Montreal
+Ванкувер|Vancouver
+Отава|Ottawa
+Мексико Сити|Mexico City
+Гвадалахара|Guadalajara
+Хавана|Havana
+Богота|Bogota
+Лима|Lima
+Кито|Quito
+Каракас|Caracas
+Сантијаго|Santiago
+Буенос Ајрес|Buenos Aires
+Монтевидео|Montevideo
+Рио де Жанеиро|Rio de Janeiro
+Сао Паоло|Sao Paulo
+Бразилија|Brasilia
+Асунсион|Asuncion
+Ла Пас|La Paz
+Панама Сити|Panama City
+Сиднеј|Sydney
+Мелбурн|Melbourne
+Канбера|Canberra
+Перт|Perth
+Бризбејн|Brisbane
+Окленд|Auckland
+Велингтон|Wellington

@@ -1,0 +1,199 @@
+# Држави. Формат: Главно име|алијас|алијас (кирилица и латиница се препознаваат автоматски).
+# Извор: општо познати факти (список на држави членки на ОН + Косово, Палестина, Ватикан, Тајван), составено рачно.
+Авганистан|Afghanistan
+Албанија|Albania
+Алжир|Algeria
+Андора|Andorra
+Ангола|Angola
+Антигва и Барбуда|Antigua and Barbuda
+Аргентина|Argentina
+Ерменија|Armenia
+Австралија|Australia
+Австрија|Austria
+Азербејџан|Azerbaijan
+Бахами|Bahamas
+Бахреин|Bahrain
+Бангладеш|Bangladesh
+Барбадос|Barbados
+Белорусија|Belarus
+Белгија|Belgium
+Белизе|Belize
+Бенин|Benin
+Бутан|Bhutan
+Боливија|Bolivia
+Босна и Херцеговина|Bosnia and Herzegovina|Босна
+Боцвана|Botswana
+Бразил|Brazil
+Брунеј|Brunei
+Бугарија|Bulgaria
+Буркина Фасо|Burkina Faso
+Бурунди|Burundi
+Зеленортски Острови|Cape Verde|Cabo Verde
+Камбоџа|Cambodia
+Камерун|Cameroon
+Канада|Canada
+Централноафриканска Република|Central African Republic
+Чад|Chad
+Чиле|Chile
+Кина|China
+Колумбија|Colombia
+Коморски Острови|Коморите|Comoros
+Конго|Republic of the Congo|Congo
+Демократска Република Конго|Democratic Republic of the Congo|DR Congo|DRC
+Костарика|Costa Rica
+Хрватска|Croatia
+Куба|Cuba
+Кипар|Cyprus
+Чешка|Czech Republic|Czechia
+Данска|Denmark
+Џибути|Djibouti
+Доминика|Dominica
+Доминиканска Република|Dominican Republic
+Еквадор|Ecuador
+Египет|Egypt
+Ел Салвадор|El Salvador
+Екваторијална Гвинеја|Equatorial Guinea
+Еритреја|Eritrea
+Естонија|Estonia
+Есватини|Eswatini|Свазиленд|Swaziland
+Етиопија|Ethiopia
+Фиџи|Fiji
+Финска|Finland
+Франција|France
+Габон|Gabon
+Гамбија|Gambia
+Грузија|Georgia
+Германија|Germany|Deutschland
+Гана|Ghana
+Грција|Greece
+Гренада|Grenada
+Гватемала|Guatemala
+Гвинеја|Guinea
+Гвинеја Бисао|Guinea-Bissau
+Гвајана|Guyana
+Хаити|Haiti
+Хондурас|Honduras
+Унгарија|Hungary
+Исланд|Iceland
+Индија|India
+Индонезија|Indonesia
+Иран|Iran
+Ирак|Iraq
+Ирска|Ireland
+Израел|Israel
+Италија|Italy
+Брег на Слоновата Коска|Ivory Coast|Cote d'Ivoire
+Јамајка|Jamaica
+Јапонија|Japan
+Јордан|Jordan
+Казахстан|Kazakhstan
+Кенија|Kenya
+Кирибати|Kiribati
+Косово|Kosovo
+Кувајт|Kuwait
+Киргистан|Kyrgyzstan
+Лаос|Laos
+Летонија|Latvia
+Либан|Lebanon
+Лесото|Lesotho
+Либерија|Liberia
+Либија|Libya
+Лихтенштајн|Liechtenstein
+Литванија|Lithuania
+Луксембург|Luxembourg
+Мадагаскар|Madagascar
+Малави|Malawi
+Малезија|Malaysia
+Малдиви|Maldives
+Мали|Mali
+Малта|Malta
+Маршалски Острови|Marshall Islands
+Мавританија|Mauritania
+Маврициус|Mauritius
+Мексико|Mexico
+Микронезија|Micronesia
+Молдавија|Moldova
+Монако|Monaco
+Монголија|Mongolia
+Црна Гора|Montenegro
+Мароко|Morocco
+Мозамбик|Mozambique
+Мјанмар|Myanmar|Burma|Бурма
+Намибија|Namibia
+Науру|Nauru
+Непал|Nepal
+Холандија|Нидерландија|Netherlands|Holland
+Нов Зеланд|New Zealand
+Никарагва|Nicaragua
+Нигер|Niger
+Нигерија|Nigeria
+Северна Кореја|North Korea
+Северна Македонија|Македонија|North Macedonia|Macedonia
+Норвешка|Norway
+Оман|Oman
+Пакистан|Pakistan
+Палау|Palau
+Палестина|Palestine
+Панама|Panama
+Папуа Нова Гвинеја|Papua New Guinea
+Парагвај|Paraguay
+Перу|Peru
+Филипини|Philippines
+Полска|Poland
+Португалија|Portugal
+Катар|Qatar
+Романија|Romania
+Русија|Russia
+Руанда|Rwanda
+Света Луција|Saint Lucia
+Сент Винсент и Гренадини|Saint Vincent and the Grenadines
+Сент Китс и Невис|Saint Kitts and Nevis
+Самоа|Samoa
+Сан Марино|San Marino
+Сао Томе и Принсипе|Sao Tome and Principe
+Саудиска Арабија|Saudi Arabia
+Сенегал|Senegal
+Србија|Serbia
+Сејшели|Seychelles
+Сиера Леоне|Sierra Leone
+Сингапур|Singapore
+Словачка|Slovakia
+Словенија|Slovenia
+Соломонови Острови|Solomon Islands
+Сомалија|Somalia
+Јужна Африка|Јужноафриканска Република|South Africa
+Јужна Кореја|South Korea
+Јужен Судан|South Sudan
+Шпанија|Spain
+Шри Ланка|Sri Lanka
+Судан|Sudan
+Суринам|Suriname
+Шведска|Sweden
+Швајцарија|Switzerland
+Сирија|Syria
+Тајван|Taiwan
+Таџикистан|Tajikistan
+Танзанија|Tanzania
+Тајланд|Thailand
+Источен Тимор|Тимор-Лесте|East Timor|Timor-Leste
+Того|Togo
+Тонга|Tonga
+Тринидад и Тобаго|Trinidad and Tobago
+Тунис|Tunisia
+Турција|Turkey|Turkiye
+Туркменистан|Turkmenistan
+Тувалу|Tuvalu
+Уганда|Uganda
+Украина|Ukraine
+Обединети Арапски Емирати|United Arab Emirates|UAE|ОАЕ
+Велика Британија|Британија|United Kingdom|UK|Great Britain
+Соединети Американски Држави|САД|United States|United States of America|USA|US
+Уругвај|Uruguay
+Узбекистан|Uzbekistan
+Вануату|Vanuatu
+Ватикан|Vatican City|Vatican
+Венецуела|Venezuela
+Виетнам|Vietnam
+Јемен|Yemen
+Замбија|Zambia
+Зимбабве|Zimbabwe

@@ -1,0 +1,3 @@
+1	Skopje	Skopje	Скопје,Skopje,Uskub	41	21	P	PPLC	MK						506926
+2	Village	Village		1	1	P	PPL	MK						100
+3	Vardar	Vardar	Аксиос,Axios	1	1	H	STM	MK						0

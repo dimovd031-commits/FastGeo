@@ -1,0 +1,25 @@
+{
+  "name": "fastgeo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FASTGEO - мултиплеер игра Брза географија",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --test --disable-warning=ExperimentalWarning test/*.test.js",
+    "test:e2e": "node --test --disable-warning=ExperimentalWarning test/e2e/*.e2e.js",
+    "dict:stats": "node scripts/dict-stats.mjs",
+    "dict:import": "node scripts/import-geonames.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

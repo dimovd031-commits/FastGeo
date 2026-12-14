@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASTGEO — тест-страница</title>
+<style>
+  :root { --bg:#f7f5ef; --fg:#1d1d1b; --line:#cfc9b8; --card:#fff; --accent:#2b6cb0; --bad:#b83232; --warn:#8a6100; --ok:#1f7a3f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17181a; --fg:#ece9df; --line:#3a3c40; --card:#222427; --accent:#6aa7e6; --bad:#ff8080; --warn:#e6bb52; --ok:#6fd195; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px 16px 60px; background:var(--bg); color:var(--fg); font:16px/1.4 system-ui, sans-serif; max-width:1000px; margin-inline:auto; }
+  h1 { font-size:20px; margin:4px 0 2px; } h1 small { font-weight:normal; color:var(--warn); font-size:13px; display:block; }
+  h2 { font-size:16px; margin:0 0 8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin:10px 0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+  input, select, button { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); }
+  input[type=text], input[type=number] { min-width:0; }
+  button { cursor:pointer; background:var(--accent); color:#fff; border-color:transparent; }
+  button.secondary { background:transparent; color:var(--fg); border-color:var(--line); }
+  button.stop { background:var(--bad); font-weight:bold; font-size:20px; padding:12px 28px; }
+  button:disabled, input:disabled { opacity:.5; cursor:not-allowed; }
+  .msg { padding:8px 10px; border-radius:6px; background:rgba(184,50,50,.12); color:var(--bad); margin:8px 0; }
+  .msg.info { background:rgba(43,108,176,.12); color:var(--accent); }
+  .code { font:bold 28px monospace; letter-spacing:4px; }
+  .player { display:flex; align-items:center; gap:8px; padding:4px 0; }
+  .swatch { width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:14px; color:#fff; flex:none; }
+  .tag { font-size:12px; padding:1px 6px; border-radius:10px; border:1px solid var(--line); }
+  .tag.warn { color:var(--warn); border-color:var(--warn); } .tag.bad { color:var(--bad); border-color:var(--bad); } .tag.ok { color:var(--ok); border-color:var(--ok); }
+  .letter { font-size:72px; font-weight:bold; line-height:1; }
+  .timer { font:bold 28px monospace; }
+  .fields { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
+  .fields label { display:block; font-size:13px; color:var(--warn); } .fields input { width:100%; font-size:18px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } th, td { border:1px solid var(--line); padding:6px; text-align:left; vertical-align:top; }
+  .scroll { overflow-x:auto; }
+  .muted { color:var(--warn); font-size:13px; }
+</style>
+</head>
+<body>
+<h1>FASTGEO <small>Тест-страница за Фаза 2 (не е крајниот изглед). Отвори повеќе табови за повеќе играчи.</small></h1>
+<div id="conn" class="muted">Се поврзува…</div>
+<div id="notice"></div>
+<div id="app"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+'use strict';
+
+const CAT = { name:'Име', country:'Држава', city:'Град', river:'Река', mountain:'Планина', animal:'Животно', plant:'Растение' };
+const COLORS = ['#ef4444','#f97316','#eab308','#22c55e','#14b8a6','#06b6d4','#3b82f6','#6366f1','#a855f7','#ec4899','#78716c','#0f172a'];
+const FACES = ['smile','grin','cool','wink','surprised','sleepy','star','cat'];
+const ACCS = ['none','glasses','hat','crown','headphones','bow','mustache','flower'];
+const FACE_CHAR = { smile:'🙂', grin:'😁', cool:'😎', wink:'😉', surprised:'😮', sleepy:'😴', star:'🤩', cat:'🐱' };
+const ERR = {
+  ROOM_NOT_FOUND:'Не постои соба со тој код', ROOM_FULL:'Собата е полна', GAME_STARTED:'Играта е веќе започната',
+  NOT_HOST:'Само Host може ова', NOT_ENOUGH_PLAYERS:'Потребни се најмалку 2 поврзани играчи',
+  ROUND_NOT_STARTED:'Рундата уште не почнала', ROUND_LOCKED:'Рундата е веќе заклучена', NOT_PLAYING:'Нема рунда во тек',
+  NOT_IN_RESULTS:'Не сме на екранот со резултати', BAD_INPUT:'Невалиден внес', BAD_TOKEN:'Сесијата е невалидна',
+  RATE_LIMITED:'Премногу брзо, почекај малку', NOT_IN_ROOM:'Не си во соба', ALREADY_IN_ROOM:'Веќе си во соба',
+};
+
+let socket = io();
+let me = null;          // мојот id на играч
+let room = null;        // последна состојба од серверот
+let mine = null;        // моите одговори (само од rejoin)
+let offset = 0;         // серверско време − моето време
+let draft = {};         // она што го пишувам
+let draftRound = -1;    // за која рунда е нацртот
+let finalSentFor = -1;  // за која рунда веќе испратив финален снимок
+let builtKey = '';      // кога се менува, го прецртуваме панелот на играта
+let debounce = null;
+let lobbyForm = { name: '', code: '', color: COLORS[6], face: 'smile', accessory: 'none' };
+
+const sess = {
+  get() { try { return JSON.parse(sessionStorage.getItem('fastgeo-dev') || 'null'); } catch { return null; } },
+  set(v) { try { sessionStorage.setItem('fastgeo-dev', JSON.stringify(v)); } catch {} },
+  clear() { try { sessionStorage.removeItem('fastgeo-dev'); } catch {} },
+};
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'value') el.value = v;
+    else if (k === 'checked') el.checked = !!v;
+    else if (v === true) el.setAttribute(k, '');
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : String(kid));
+  return el;
+}
+const now = () => Date.now() + offset;
+const call = (event, payload) => new Promise((res) => socket.emit(event, payload || {}, res));
+function showError(res) { setNotice(ERR[res.error] || 'Грешка: ' + res.error, false); }
+function setNotice(text, info) {
+  const n = document.getElementById('notice');
+  n.replaceChildren(text ? h('div', { class: 'msg' + (info ? ' info' : '') }, text) : '');
+}
+const catLabel = (c) => c.label || CAT[c.id] || c.id;
+const playerById = (id) => room?.players.find((p) => p.id === id);
+
+function swatch(p) {
+  const color = /^#[0-9a-f]{6}$/i.test(p.avatar?.color) ? p.avatar.color : '#888';
+  return h('span', { class: 'swatch', style: 'background:' + color, title: p.avatar?.accessory || '' }, FACE_CHAR[p.avatar?.face] || '🙂');
+}
+
+// ---------- мрежа ----------
+
+socket.on('connect', async () => {
+  document.getElementById('conn').textContent = 'Поврзан со серверот';
+  const s = sess.get();
+  if (s) {
+    const res = await call('room:rejoin', { code: s.code, token: s.token });
+    if (res.ok) {
+      me = res.you; mine = res.mine;
+      // прво ги враќам моите одговори од серверот, па дури потоа цртам (инаку полињата се празни)
+      if (mine && res.room.game) { draft = { ...mine.answers }; draftRound = res.room.game.index; if (mine.final) finalSentFor = res.room.game.index; }
+      applyRoom(res.room);
+      setNotice('Повторно приклучен во собата.', true);
+    }
+    else { sess.clear(); me = null; room = null; showError(res); render(); }
+  }
+  render();
+});
+socket.on('disconnect', () => { document.getElementById('conn').textContent = 'Исклучен… се обидувам повторно да се поврзам'; });
+socket.on('session:replaced', () => { setNotice('Истиот играч се приклучи од друг таб. Овој таб е исклучен.', false); socket.disconnect(); });
+socket.on('room:update', applyRoom);
+
+function applyRoom(view) {
+  room = view;
+  if (view.game?.serverNow) offset = view.game.serverNow - Date.now();
+  render();
+}
+
+async function enterRoom(event, payload) {
+  const res = await call(event, payload);
+  if (!res.ok) return showError(res);
+  setNotice('');
+  me = res.you; mine = null; draft = {};
+  sess.set({ code: res.room.code, token: res.token });
+  applyRoom(res.room);
+}
+
+// ---------- екрани ----------
+
+function render() {
+  const app = document.getElementById('app');
+  if (!room || !me) { builtKey = ''; return app.replaceChildren(renderEntry()); }
+  const g = room.game;
+  // Панелот се црта одново само кога тоа е потребно (за да не се губи фокусот при пишување).
+  // Во лоби: кога се менуваат поставките, Host-от или бројот на поврзани играчи.
+  const key = room.code + '|' + (g ? g.phase + '|' + g.index + '|' + g.locked
+    : 'lobby|' + JSON.stringify([room.settings, room.isPublic, room.hostId, room.players.filter((p) => p.connected).length]));
+
+  // Финален снимок: кога рундата е заклучена (STOP или крај на време), ги праќам моите полиња
+  if (g && g.phase === 'round' && g.locked && finalSentFor !== g.index) {
+    finalSentFor = g.index;
+    call('game:answers', { answers: collect(), final: true }); // ако веќе сум испратил (STOP), серверот го одбива — во ред
+  }
+  if (g && g.phase === 'round' && draftRound !== g.index) { draft = {}; draftRound = g.index; }
+
+  if (key !== builtKey) {
+    builtKey = key;
+    app.replaceChildren(
+      renderRoomHeader(),
+      !g ? renderLobby() : g.phase === 'round' ? renderRound() : renderResults(),
+      renderPlayers(),
+    );
+  } else {
+    updatePlayers();
+    updateRound();
+  }
+}
+
+function renderEntry() {
+  const nameIn = h('input', { type: 'text', placeholder: 'Име', maxlength: '16', value: lobbyForm.name, oninput: (e) => (lobbyForm.name = e.target.value) });
+  const codeIn = h('input', { type: 'text', placeholder: 'Код на соба', maxlength: '8', value: lobbyForm.code, oninput: (e) => (lobbyForm.code = e.target.value) });
+  const sel = (opts, cur, key) => h('select', { onchange: (e) => (lobbyForm[key] = e.target.value) }, opts.map((o) => h('option', { value: o, ...(o === cur ? { selected: true } : {}) }, o)));
+  const list = h('div', {}, 'Кликни „Освежи“.');
+  const refresh = async () => {
+    const res = await call('rooms:list');
+    if (!res.ok) return showError(res);
+    list.replaceChildren(...(res.rooms.length ? res.rooms.map((r) => h('div', { class: 'row' },
+      h('b', {}, r.code), ` Host: ${r.hostName} · ${r.playerCount}/${r.maxPlayers} играчи · ${r.rounds} рунди · ${r.roundSeconds}с`,
+      h('button', { class: 'secondary', onclick: () => enterRoom('room:join', { code: r.code, ...profile() }) }, 'Влези'))) : ['Нема јавни соби.']));
+  };
+  const profile = () => ({ name: lobbyForm.name, avatar: { color: lobbyForm.color, face: lobbyForm.face, accessory: lobbyForm.accessory } });
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', {}, 'Профил'), h('div', { class: 'row' }, nameIn, sel(COLORS, lobbyForm.color, 'color'), sel(FACES, lobbyForm.face, 'face'), sel(ACCS, lobbyForm.accessory, 'accessory'))),
+    h('div', { class: 'card' }, h('h2', {}, 'Создади соба'), h('div', { class: 'row' },
+      h('button', { onclick: () => enterRoom('room:create', { ...profile(), isPublic: false }) }, 'Приватна соба'),
+      h('button', { onclick: () => enterRoom('room:create', { ...profile(), isPublic: true }) }, 'Јавна соба'))),
+    h('div', { class: 'card' }, h('h2', {}, 'Влези со код'), h('div', { class: 'row' }, codeIn,
+      h('button', { onclick: () => enterRoom('room:join', { code: lobbyForm.code, ...profile() }) }, 'Влези'))),
+    h('div', { class: 'card' }, h('h2', {}, 'Јавни соби'), h('div', { class: 'row' }, h('button', { class: 'secondary', onclick: refresh }, 'Освежи')), list),
+  );
+}
+
+function renderRoomHeader() {
+  return h('div', { class: 'card row' },
+    'Код на соба:', h('span', { class: 'code' }, room.code), h('span', { class: 'tag' }, room.isPublic ? 'јавна' : 'приватна'),
+    h('button', { class: 'secondary', onclick: async () => { await call('room:leave'); sess.clear(); me = null; room = null; builtKey = ''; setNotice(''); render(); } }, 'Излези'));
+}
+
+function renderLobby() {
+  const isHost = room.hostId === me;
+  const s = room.settings;
+  const box = h('div', { class: 'card' }, h('h2', {}, 'Поставки'));
+  if (!isHost) {
+    box.append(h('div', {}, `${s.rounds} рунди · ${s.roundSeconds} секунди · азбука ${s.letterSet} (${s.letterLevel === 'easy' ? 'лесни букви' : 'сите букви'}) · категории: ${s.categories.map(catLabel).join(', ')}`),
+      h('div', { class: 'muted' }, 'Чекаш Host да започне.'));
+    return box;
+  }
+  const rounds = h('input', { type: 'number', min: '5', max: '10', value: s.rounds });
+  const secs = h('input', { type: 'number', min: '20', max: '300', value: s.roundSeconds });
+  const set = h('select', {}, ['mk', 'sr-cyrl', 'sr-latn', 'en'].map((o) => h('option', { value: o, ...(o === s.letterSet ? { selected: true } : {}) }, o)));
+  const lvl = h('select', {}, [['easy', 'Полесни букви'], ['all', 'Сите букви (потешко)']].map(([o, t]) => h('option', { value: o, ...(o === s.letterLevel ? { selected: true } : {}) }, t)));
+  const pub = h('input', { type: 'checkbox', checked: room.isPublic });
+  const cats = Object.keys(CAT).map((id) => ({ id, box: h('input', { type: 'checkbox', checked: s.categories.some((c) => c.id === id) }) }));
+  const custom = h('input', { type: 'text', placeholder: 'Сопствена категорија (опц.)', maxlength: '30', value: s.categories.find((c) => c.label)?.label || '' });
+  const apply = async () => {
+    const categories = cats.filter((c) => c.box.checked).map((c) => ({ id: c.id }));
+    const existingCustom = s.categories.find((c) => c.label);
+    if (custom.value.trim()) categories.push(existingCustom && existingCustom.label === custom.value.trim() ? { id: existingCustom.id } : { label: custom.value });
+    const res = await call('room:settings', { rounds: +rounds.value, roundSeconds: +secs.value, letterSet: set.value, letterLevel: lvl.value, isPublic: pub.checked, categories });
+    if (!res.ok) return showError(res);
+    setNotice('Поставките се зачувани.', true);
+  };
+  const connected = room.players.filter((p) => p.connected).length;
+  box.append(
+    h('div', { class: 'row' }, 'Рунди', rounds, 'Секунди', secs, set, lvl, h('label', {}, pub, ' јавна')),
+    h('div', { class: 'row' }, cats.map((c) => h('label', {}, c.box, ' ' + CAT[c.id])), custom),
+    h('div', { class: 'row' }, h('button', { class: 'secondary', onclick: apply }, 'Зачувај поставки'),
+      h('button', { disabled: connected < 2, onclick: async () => { const r = await call('game:start'); if (!r.ok) showError(r); else setNotice(''); } }, 'Започни игра'),
+      connected < 2 ? h('span', { class: 'muted' }, 'Чекаат се најмалку 2 поврзани играчи') : null));
+  return box;
+}
+
+const collect = () => Object.fromEntries((room?.settings.categories || []).map((c) => [c.id, draft[c.id] || '']));
+function sendDraft() { call('game:answers', { answers: collect() }).then((r) => { if (!r.ok && r.error !== 'ROUND_LOCKED' && r.error !== 'ROUND_NOT_STARTED') showError(r); }); }
+
+function renderRound() {
+  const g = room.game;
+  const inputs = room.settings.categories.map((c) => {
+    const input = h('input', {
+      type: 'text', maxlength: '40', autocomplete: 'off', value: draft[c.id] || '', 'data-cat': c.id,
+      oninput: (e) => { draft[c.id] = e.target.value; clearTimeout(debounce); debounce = setTimeout(sendDraft, 300); },
+    });
+    return h('div', {}, h('label', {}, catLabel(c)), input);
+  });
+  const stop = h('button', { class: 'stop', id: 'stop', onclick: async () => { const r = await call('game:stop', { answers: collect() }); if (!r.ok) showError(r); } }, 'STOP');
+  const card = h('div', { class: 'card' },
+    h('div', { class: 'row' }, h('span', {}, `Рунда ${g.index + 1} од ${g.total}`), h('span', { class: 'letter', id: 'letter' }, g.letter), h('span', { class: 'timer', id: 'timer' }), h('span', { id: 'lockinfo', class: 'muted' })),
+    h('div', { class: 'fields', id: 'fields' }, inputs), h('div', { class: 'row' }, stop));
+  setTimeout(updateRound, 0);
+  return card;
+}
+
+function updateRound() {
+  const g = room?.game;
+  const timer = document.getElementById('timer');
+  if (!g || g.phase !== 'round' || !timer) return;
+  const t = now();
+  const locked = g.locked;
+  const counting = t < g.startsAt;
+  const left = Math.max(0, Math.ceil((g.endsAt - t) / 1000));
+  timer.textContent = counting ? `Почнува за ${Math.ceil((g.startsAt - t) / 1000)}` : locked ? '⛔' : `${left}с`;
+  const info = document.getElementById('lockinfo');
+  if (info) info.textContent = locked ? (g.endReason === 'stop' ? `STOP од ${playerById(g.stoppedBy)?.name ?? '?'}. Се собираат одговорите…` : 'Времето истече. Се собираат одговорите…') : '';
+  const enabled = !counting && !locked;
+  for (const el of document.querySelectorAll('#fields input')) {
+    if (el.disabled === enabled) { el.disabled = !enabled; if (enabled && el === document.querySelector('#fields input')) el.focus(); }
+  }
+  const stop = document.getElementById('stop');
+  if (stop) stop.disabled = !enabled;
+}
+setInterval(updateRound, 200);
+
+function renderResults() {
+  const g = room.game;
+  const isHost = room.hostId === me;
+  const head = h('div', { class: 'card' }, h('h2', {}, g.phase === 'finished' ? 'Крај на играта' : `Резултати: рунда ${g.index + 1} од ${g.total}, буква `), );
+  head.querySelector('h2').append(h('b', {}, g.letter ?? ''));
+  if (g.phase === 'results') {
+    const why = g.endReason === 'stop' ? `STOP од ${playerById(g.stoppedBy)?.name ?? '?'}` : 'истече времето';
+    head.append(h('div', { class: 'muted' }, `Рундата заврши: ${why}. ` + (g.isLastRound ? 'Ова беше последната рунда.' : '')));
+  }
+  if (g.result) {
+    const players = room.players;
+    const rows = room.settings.categories.map((c) => h('tr', {}, h('th', {}, catLabel(c)), players.map((p) => cell(g.result.players[p.id]?.cells[c.id]))));
+    head.append(h('div', { class: 'scroll' }, h('table', {},
+      h('tr', {}, h('th', {}, ''), players.map((p) => h('th', {}, p.name))), rows,
+      h('tr', {}, h('th', {}, 'Бодови (рунда)'), players.map((p) => h('th', {}, '+' + (g.result.players[p.id]?.total ?? 0)))),
+      h('tr', {}, h('th', {}, 'Вкупно'), players.map((p) => h('th', {}, p.score))))));
+    head.append(h('div', { class: 'muted' }, 'Бодови носат само потврдени одговори. „Непроверено“ = нема доказ, 0 бодови.'));
+  }
+  head.append(h('h2', {}, 'Пласман'), ...g.standings.map((s) => h('div', { class: 'player' }, h('b', {}, s.rank + '.'), swatch(playerById(s.id) || {}), playerById(s.id)?.name ?? '?', h('b', {}, s.score + ' бодови'))));
+  const row = h('div', { class: 'row' });
+  if (g.phase === 'results') {
+    row.append(h('button', { id: 'next', disabled: !isHost, onclick: async () => { const r = await call('game:next'); if (!r.ok) showError(r); } }, g.isLastRound ? 'Заврши' : 'Следна буква'),
+      h('span', { class: 'muted', id: 'nextinfo' }, isHost ? 'Автоматски продолжува ако не стиснеш.' : 'Чекаш Host. Автоматски продолжува.'));
+  } else if (isHost) {
+    row.append(h('button', { onclick: async () => { const r = await call('game:lobby'); if (!r.ok) showError(r); } }, 'Назад во лоби'));
+  }
+  head.append(row);
+  return head;
+}
+
+function cell(c) {
+  if (!c) return h('td', {}, '—');
+  if (c.status === 'empty') return h('td', {}, '—');
+  const tag = h('span', { class: 'tag ' + ({ valid: 'ok', unverified: 'warn' }[c.status] || 'bad') }, ({ valid: 'потврдено', unverified: 'Непроверено', invalid: 'неважечки одговор', wrong_letter: 'погрешна буква' }[c.status] || c.status));
+  const kind = { solo: 'единствен', unique: 'различен', shared: 'ист' }[c.kind];
+  return h('td', {}, c.text, ' ', tag, h('div', { class: 'muted' }, `+${c.points}` + (kind ? ` (${kind})` : '')));
+}
+
+function renderPlayers() {
+  return h('div', { class: 'card', id: 'players' }, h('h2', {}, 'Играчи'), h('div', { id: 'playerlist' }, playerRows()));
+}
+function playerRows() {
+  const g = room.game;
+  const status = new Map((g?.phase === 'round' ? g.players : []).map((p) => [p.id, p.status]));
+  return room.players.map((p) => {
+    const st = status.get(p.id) ?? (p.connected ? '' : 'offline');
+    const label = { writing: 'пишува', done: 'завршил', offline: 'исклучен' }[st];
+    return h('div', { class: 'player' }, swatch(p), p.name + (p.id === me ? ' (ти)' : ''), p.id === room.hostId ? h('span', { class: 'tag ok' }, 'Host') : null,
+      label ? h('span', { class: 'tag ' + (st === 'offline' ? 'bad' : '') }, label) : null, h('b', {}, p.score + ' бодови'));
+  });
+}
+function updatePlayers() { const el = document.getElementById('playerlist'); if (el) el.replaceChildren(...playerRows()); }
+setInterval(() => {
+  const g = room?.game;
+  if (g?.phase === 'results' && g.nextAt) {
+    const el = document.getElementById('nextinfo');
+    if (el) el.textContent = `Автоматски продолжува за ${Math.max(0, Math.ceil((g.nextAt - now()) / 1000))}с`;
+  }
+}, 500);
+
+render();
+</script>
+</body>
+</html>
